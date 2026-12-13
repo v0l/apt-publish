@@ -9,7 +9,6 @@ if [[ -z ${APT_API_PASSWORD:-} ]]; then
     exit 0
 fi
 [[ -n ${APT_API_USER:-} ]] || { echo "::error::APT_API_USER is empty while a password is set"; exit 1; }
-echo "::add-mask::$APT_API_PASSWORD"
 
 shopt -s nullglob globstar
 read -r -d '' -a patterns <<<"${INPUT_DEBS:?debs is required}" || true
