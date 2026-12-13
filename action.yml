@@ -1,0 +1,37 @@
+name: Publish to the apt repository
+description: Upload .deb files to the signed apt repository at apt.v0l.io, publish them and check the result from the public side.
+inputs:
+  project:
+    description: Project name. Each project owns its own package names in the repository.
+    required: true
+  debs:
+    description: Files, directories or globs of .deb files, separated by spaces or newlines.
+    required: true
+  user:
+    description: API user of the project.
+    required: false
+    default: ""
+  password:
+    description: API password of the project. When empty the step is skipped with a warning.
+    required: false
+    default: ""
+  api-url:
+    description: Publish API host.
+    required: false
+    default: https://apt-api.v0l.io
+  public-url:
+    description: Public repository host used to verify the publish.
+    required: false
+    default: https://apt.v0l.io
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        INPUT_PROJECT: ${{ inputs.project }}
+        INPUT_DEBS: ${{ inputs.debs }}
+        APT_API_URL: ${{ inputs.api-url }}
+        APT_PUBLIC_URL: ${{ inputs.public-url }}
+        APT_API_USER: ${{ inputs.user }}
+        APT_API_PASSWORD: ${{ inputs.password }}
+      run: "${{ github.action_path }}/action.sh"
